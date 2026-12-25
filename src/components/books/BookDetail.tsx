@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { BookNavLink } from "@/components/books/BookNavLink";
-import { AmazonButton } from "@/components/ui/AmazonButton";
+import { AmazonBuyButton } from "@/components/store/AmazonBuyButton";
+import { AmazonStoreSelect } from "@/components/store/AmazonStoreSelect";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { getRelatedPublishedBooks } from "@/data/catalog";
 import type { Book } from "@/data/books";
@@ -54,14 +55,17 @@ export function BookDetail({ book }: { book: Book }) {
               ))}
             </dl>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <AmazonButton href={book.amazonUrl}>Buy {book.title} on Amazon US</AmazonButton>
-              <Link
-                href="/#books"
-                className="rounded-full border border-navy/15 bg-white px-5 py-3 text-sm font-bold text-navy"
-              >
-                Back to the bookshelf
-              </Link>
+            <div className="mt-6 flex flex-col gap-4">
+              <AmazonStoreSelect id="detail-amazon-store" />
+              <div className="flex flex-wrap gap-3">
+                <AmazonBuyButton asin={book.asin} title={book.title} />
+                <Link
+                  href="/#books"
+                  className="rounded-full border border-navy/15 bg-white px-5 py-3 text-sm font-bold text-navy"
+                >
+                  Back to the bookshelf
+                </Link>
+              </div>
             </div>
           </div>
         </div>

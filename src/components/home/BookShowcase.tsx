@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { BookCard } from "@/components/books/BookCard";
 import { ComingSoonCard } from "@/components/books/ComingSoonCard";
 import { PeekModal } from "@/components/books/PeekModal";
+import { AmazonStoreSelect } from "@/components/store/AmazonStoreSelect";
 import { getCatalogSeries, getCatalogThemes, publishedBooks } from "@/data/catalog";
 import type { Book, BookTheme } from "@/data/books";
 
@@ -62,7 +63,8 @@ export function BookShowcase() {
           </div>
         ) : null}
 
-        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter books by theme">
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter books by theme">
           {themeFilters.map((item) => {
             const selected = theme === item.id;
             return (
@@ -80,6 +82,8 @@ export function BookShowcase() {
               </button>
             );
           })}
+          </div>
+          <AmazonStoreSelect id="bookshelf-amazon-store" />
         </div>
 
         <motion.div layout className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">

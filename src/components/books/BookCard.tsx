@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { MouseEvent } from "react";
 import type { Book } from "@/data/books";
-import { AmazonButton } from "@/components/ui/AmazonButton";
+import { AmazonBuyButton } from "@/components/store/AmazonBuyButton";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -98,7 +98,7 @@ export function BookCard({ book, onPeek }: BookCardProps) {
         >
           Peek Inside
         </button>
-        <AmazonButton href={book.amazonUrl} className="px-4 py-2.5" />
+        <AmazonBuyButton asin={book.asin} className="px-4 py-2.5" />
       </div>
     </motion.article>
   );

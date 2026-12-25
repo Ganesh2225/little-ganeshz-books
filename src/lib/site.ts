@@ -14,6 +14,7 @@ export const siteConfig = {
 export const navLinks = [
   { href: "/#books", label: "Bookshelf", id: "books" },
   { href: "/#categories", label: "Categories", id: "categories" },
+  { href: "/#shipping", label: "Shipping", id: "shipping" },
   { href: "/#why-us", label: "Why Us", id: "why-us" },
   { href: "/#about", label: "About", id: "about" },
   { href: "/#contact", label: "Contact", id: "contact" },
