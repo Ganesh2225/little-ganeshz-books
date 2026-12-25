@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #1e3a5f;
+  --navy-deep: #14283f;
+  --amber: #f59e0b;
+  --orange: #f97316;
+  --orange-deep: #c2410c;
+  --teal: #0d9488;
+  --cream: #fffbf0;
+  --paper: #fffdf7;
+  --ink: #1e3a5f;
+  --muted: #4b6280;
+  --line: rgba(30, 58, 95, 0.12);
+  --shadow: 0 24px 60px rgba(30, 58, 95, 0.14);
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-amber: var(--amber);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-teal: var(--teal);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(245, 158, 11, 0.12), transparent 28%),
+    radial-gradient(circle at 90% 8%, rgba(13, 148, 136, 0.1), transparent 24%),
+    var(--cream);
+  color: var(--ink);
+  font-family: var(--font-nunito), "Nunito Sans", sans-serif;
+}
+
+::selection {
+  background: rgba(249, 115, 22, 0.22);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  border-radius: 999px;
+  background: var(--navy);
+  color: white;
+  padding: 0.7rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.paper-card {
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(30, 58, 95, 0.06);
+}
+
+.section-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.display-font {
+  font-family: var(--font-fraunces), Fraunces, Georgia, serif;
+}
+
+.book-stage {
+  perspective: 1400px;
+}
+
+.book-3d {
+  transform-style: preserve-3d;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.book-3d:hover,
+.book-3d:focus-within {
+  box-shadow: var(--shadow);
+}
+
+.grain {
+  background-image:
+    linear-gradient(rgba(30, 58, 95, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 95, 0.015) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
