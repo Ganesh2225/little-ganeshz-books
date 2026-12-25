@@ -26,7 +26,11 @@ export const amazonRegions: AmazonRegion[] = ["North America", "Europe", "Asia-P
 
 export const defaultMarketplace = amazonMarketplaces[0];
 
-export function getAmazonMarketplaceUrl(asin: string, domain: string): string {
+export function getAmazonMarketplaceUrl(asin: string, storeIdOrDomain: string): string {
+  const marketplace = amazonMarketplaces.find(
+    (item) => item.id === storeIdOrDomain || item.domain === storeIdOrDomain,
+  );
+  const domain = marketplace?.domain ?? storeIdOrDomain;
   return `https://${domain}/dp/${asin}`;
 }
 

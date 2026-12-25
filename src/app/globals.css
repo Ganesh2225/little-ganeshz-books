@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --navy: #1e3a5f;
   --navy-deep: #14283f;
@@ -10,10 +12,38 @@
   --cream: #fffbf0;
   --paper: #fffdf7;
   --ink: #1e3a5f;
-  --muted: #4b6280;
+  --muted: #475569;
   --line: rgba(30, 58, 95, 0.12);
   --shadow: 0 24px 60px rgba(30, 58, 95, 0.14);
-  --glass: rgba(255, 251, 240, 0.72);
+  --glass: rgba(255, 251, 240, 0.78);
+  --surface: #ffffff;
+  --surface-soft: #fffbf0;
+  --heading: #1e3a5f;
+  --body: #334155;
+  --border: rgba(30, 58, 95, 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  --navy: #1e3a5f;
+  --navy-deep: #0b1526;
+  --gold: #fbbf24;
+  --coral: #fb923c;
+  --coral-deep: #fdba74;
+  --teal: #2dd4bf;
+  --cream: #0b1526;
+  --paper: #111f36;
+  --ink: #f8fafc;
+  --muted: #cbd5e1;
+  --line: rgba(248, 250, 252, 0.12);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --glass: rgba(17, 31, 54, 0.82);
+  --surface: #162540;
+  --surface-soft: #111f36;
+  --heading: #f8fafc;
+  --body: #cbd5e1;
+  --border: rgba(248, 250, 252, 0.14);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -30,6 +60,8 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-heading: var(--heading);
   --font-sans: var(--font-poppins);
   --font-display: var(--font-fredoka);
 }
@@ -59,8 +91,34 @@ body {
     radial-gradient(circle at 92% 6%, rgba(13, 148, 136, 0.12), transparent 26%),
     radial-gradient(circle at 70% 88%, rgba(249, 115, 22, 0.08), transparent 24%),
     var(--cream);
-  color: var(--ink);
+  color: var(--body);
   font-family: var(--font-poppins), "Poppins", sans-serif;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(251, 191, 36, 0.1), transparent 30%),
+    radial-gradient(circle at 92% 6%, rgba(45, 212, 191, 0.1), transparent 26%),
+    radial-gradient(circle at 70% 88%, rgba(251, 146, 60, 0.08), transparent 24%),
+    var(--cream);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .paper-card,
+  .glass-panel,
+  header,
+  footer,
+  input,
+  textarea,
+  select,
+  button {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
 }
 
 ::selection {
@@ -88,9 +146,13 @@ body {
 }
 
 .paper-card {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: 0 10px 30px rgba(30, 58, 95, 0.06);
+}
+
+.dark .paper-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
 
 .glass-panel {
@@ -98,6 +160,10 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: 0 10px 40px rgba(30, 58, 95, 0.08);
   backdrop-filter: blur(18px);
+}
+
+.dark .glass-panel {
+  border-color: var(--border);
 }
 
 .section-shell {
@@ -114,8 +180,21 @@ body {
 }
 
 .book-3d {
+  position: relative;
   transform-style: preserve-3d;
   transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.book-3d::after {
+  content: "";
+  position: absolute;
+  inset: 8% auto 8% 0;
+  width: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(30, 58, 95, 0.18));
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
 }
 
 .book-3d:hover,
@@ -123,11 +202,22 @@ body {
   box-shadow: var(--shadow);
 }
 
+.book-3d:hover::after,
+.book-3d:focus-within::after {
+  opacity: 1;
+}
+
 .grain {
   background-image:
     linear-gradient(rgba(30, 58, 95, 0.018) 1px, transparent 1px),
     linear-gradient(90deg, rgba(30, 58, 95, 0.018) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+.dark .grain {
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(248, 250, 252, 0.03) 1px, transparent 1px);
 }
 
 .hero-orb {
@@ -141,18 +231,17 @@ body {
   animation: image-shimmer 1.35s ease-in-out infinite;
 }
 
+.dark .image-shimmer {
+  background: linear-gradient(90deg, #111f36 0%, #1b3154 42%, #243b63 50%, #1b3154 58%, #111f36 100%);
+  background-size: 200% 100%;
+}
+
 @keyframes image-shimmer {
   0% {
     background-position: 100% 0;
   }
   100% {
     background-position: -100% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .image-shimmer {
-    animation: none;
   }
 }
 
@@ -187,7 +276,50 @@ body {
   }
 }
 
+.dark .text-navy,
+.dark .hover\:text-navy:hover {
+  color: var(--heading);
+}
+
+.dark .text-navy\/70,
+.dark .text-navy\/80 {
+  color: color-mix(in srgb, var(--heading) 78%, transparent);
+}
+
+.dark .bg-white,
+.dark .hover\:bg-white:hover {
+  background-color: var(--surface);
+}
+
+.dark .bg-white\/70 {
+  background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.dark .bg-cream,
+.dark .bg-cream\/80 {
+  background-color: var(--surface-soft);
+}
+
+.dark .border-navy\/10,
+.dark .border-navy\/15,
+.dark .border-navy\/20,
+.dark .hover\:border-navy\/30:hover,
+.dark .hover\:border-navy\/40:hover {
+  border-color: var(--border);
+}
+
+.dark .bg-navy {
+  background-color: #1b3154;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  color: var(--heading);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .image-shimmer,
   .logo-loader-ring,
   .logo-loader-pulse {
     animation: none;

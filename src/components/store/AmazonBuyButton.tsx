@@ -12,7 +12,7 @@ type AmazonBuyButtonProps = {
 
 export function AmazonBuyButton({ asin, title, className }: AmazonBuyButtonProps) {
   const { store } = useAmazonStore();
-  const href = getAmazonMarketplaceUrl(asin, store.domain);
+  const href = getAmazonMarketplaceUrl(asin, store.id);
   const label = title
     ? `Buy ${title} on Amazon ${store.country}`
     : `Buy on Amazon ${store.country}`;

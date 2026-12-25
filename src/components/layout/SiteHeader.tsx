@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { navLinks } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -90,7 +91,7 @@ export function SiteHeader() {
                 {active ? (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 rounded-full bg-white shadow-sm"
+                    className="absolute inset-0 rounded-full bg-white shadow-sm dark:bg-surface"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 ) : null}
@@ -101,6 +102,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/#books"
             className="hidden rounded-full bg-coral-deep px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy md:inline-flex"

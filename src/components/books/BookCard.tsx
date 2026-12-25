@@ -40,7 +40,7 @@ export function BookCard({ book, onPeek }: BookCardProps) {
       className="paper-card flex h-full flex-col rounded-[1.8rem] p-5"
       initial={false}
       whileInView={reducedMotion ? undefined : { y: [16, 0] }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45 }}
     >
       <div

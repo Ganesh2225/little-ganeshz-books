@@ -32,6 +32,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/privacy" className="text-white/80 hover:text-white">
+                Privacy Policy
+              </Link>
+            </li>
           </ul>
         </div>
 

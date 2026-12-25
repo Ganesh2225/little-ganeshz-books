@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 
 const inquiryTypes = [
@@ -120,6 +121,13 @@ export function ContactSection() {
             Share a general question, a preschool or bulk order, a wholesale request, or a
             media collaboration, and we will review it with care.
           </p>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            Read how enquiry details are handled in the{" "}
+            <Link href="/privacy" className="font-semibold text-navy underline">
+              Privacy Policy
+            </Link>
+            .
+          </p>
           <ul className="mt-6 space-y-3 text-sm text-navy">
             <li className="paper-card rounded-2xl px-4 py-3">
               Parents: which book fits a 3-, 4-, or 5-year-old?
@@ -135,7 +143,7 @@ export function ContactSection() {
 
         <div className="paper-card rounded-[1.8rem] p-6 md:p-8">
           {submitted ? (
-            <div role="status" className="rounded-3xl bg-cream p-6">
+            <div role="status" aria-live="polite" className="rounded-3xl bg-cream p-6">
               <h3 className="display-font text-2xl text-navy">Thank you, {confirmed.name}!</h3>
               <p className="mt-3 leading-7 text-muted">
                 Your {confirmed.inquiryType} inquiry has been received. We&apos;ll review it and
@@ -261,7 +269,7 @@ export function ContactSection() {
               </div>
 
               {submitError ? (
-                <p role="alert" className="rounded-2xl bg-cream px-4 py-3 text-sm text-coral-deep">
+                <p role="alert" aria-live="polite" className="rounded-2xl bg-cream px-4 py-3 text-sm text-coral-deep">
                   {submitError}
                 </p>
               ) : null}

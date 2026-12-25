@@ -83,6 +83,23 @@ export function bookJsonLd(book: Book) {
   };
 }
 
+export function faqJsonLd(
+  items: ReadonlyArray<{ question: string; answer: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
 export function catalogJsonLd() {
   return {
     "@context": "https://schema.org",

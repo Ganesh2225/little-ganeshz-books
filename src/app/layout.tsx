@@ -24,8 +24,19 @@ const fredoka = Fredoka({
   display: "swap",
 });
 
+const themeScript = `
+(function(){
+  try {
+    var stored = localStorage.getItem('lgb-theme');
+    var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  } catch (e) {}
+})();
+`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL("https://little-ganeshz-books.vercel.app"),
   title: {
     default: "Little Ganeshz Books | Screen-Free Preschool Pencil Practice",
     template: "%s | Little Ganeshz Books",
@@ -50,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
-    url: siteConfig.url,
+    url: "https://little-ganeshz-books.vercel.app",
     siteName: siteConfig.name,
     title: "Little Ganeshz Books | Screen-Free Preschool Pencil Practice",
     description: siteConfig.description,
@@ -77,11 +88,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} ${fredoka.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${poppins.variable} ${fredoka.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <Providers>
           <a href="#main" className="skip-link">
-            Skip to content
+            Skip to main content
           </a>
           <JsonLd data={organizationJsonLd()} />
           <JsonLd data={websiteJsonLd()} />
