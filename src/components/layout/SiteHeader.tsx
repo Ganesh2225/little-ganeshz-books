@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { navLinks } from "@/lib/site";
@@ -14,6 +14,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -27,6 +28,22 @@ export function SiteHeader() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   useEffect(() => {
@@ -64,7 +81,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 px-3 pt-3">
       <div
         className={cn(
-          "section-shell glass-panel flex items-center justify-between gap-4 rounded-full px-3 py-2 transition md:px-4",
+          "section-shell glass-panel relative z-[60] flex items-center justify-between gap-4 rounded-full px-3 py-2 transition md:px-4",
           scrolled && "shadow-[0_16px_40px_rgba(30,58,95,0.12)]",
         )}
       >
@@ -110,8 +127,9 @@ export function SiteHeader() {
             Explore the Bookshelf
           </Link>
           <button
+            ref={menuButtonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-[#1E3A5F] xl:hidden dark:border-white/20 dark:bg-[#162540] dark:text-[#F8FAFC]"
             aria-expanded={open}
             aria-controls="mobile-drawer"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -119,9 +137,24 @@ export function SiteHeader() {
           >
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             <span aria-hidden="true" className="flex flex-col gap-1.5">
-              <span className={cn("h-0.5 w-5 bg-navy transition", open && "translate-y-2 rotate-45")} />
-              <span className={cn("h-0.5 w-5 bg-navy transition", open && "opacity-0")} />
-              <span className={cn("h-0.5 w-5 bg-navy transition", open && "-translate-y-2 -rotate-45")} />
+              <span
+                className={cn(
+                  "h-0.5 w-5 bg-[#1E3A5F] transition dark:bg-[#F8FAFC]",
+                  open && "translate-y-2 rotate-45",
+                )}
+              />
+              <span
+                className={cn(
+                  "h-0.5 w-5 bg-[#1E3A5F] transition dark:bg-[#F8FAFC]",
+                  open && "opacity-0",
+                )}
+              />
+              <span
+                className={cn(
+                  "h-0.5 w-5 bg-[#1E3A5F] transition dark:bg-[#F8FAFC]",
+                  open && "-translate-y-2 -rotate-45",
+                )}
+              />
             </span>
           </button>
         </div>
@@ -130,7 +163,6 @@ export function SiteHeader() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            id="mobile-drawer"
             className="fixed inset-0 z-40 bg-navy/40 xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -139,7 +171,10 @@ export function SiteHeader() {
           >
             <motion.nav
               className="absolute right-3 top-20 w-[min(22rem,calc(100%-1.5rem))] rounded-[1.8rem] bg-cream p-4 shadow-2xl"
+              id="mobile-drawer"
               aria-label="Mobile"
+              role="dialog"
+              aria-modal="true"
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -155,7 +190,7 @@ export function SiteHeader() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="rounded-2xl px-3 py-3 text-base font-semibold text-navy hover:bg-white"
+                    className="rounded-2xl px-3 py-3 text-base font-semibold text-navy hover:bg-white focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
@@ -163,7 +198,7 @@ export function SiteHeader() {
                 ))}
                 <Link
                   href="/#books"
-                  className="mt-2 rounded-full bg-coral-deep px-4 py-3 text-center text-sm font-bold text-white"
+                  className="mt-2 rounded-full bg-coral-deep px-4 py-3 text-center text-sm font-bold text-white focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
                   onClick={() => setOpen(false)}
                 >
                   Explore the Bookshelf
