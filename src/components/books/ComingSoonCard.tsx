@@ -13,10 +13,10 @@ export function ComingSoonCard() {
         New Little Ganeshz Books titles will join this bookshelf as they are published.
       </p>
       <Link
-        href="/#coming-soon"
+        href="/#contact"
         className="mt-5 rounded-full border border-navy/15 bg-white px-4 py-2.5 text-sm font-bold text-navy hover:border-navy/40"
       >
-        See what is coming
+        Ask about upcoming books
       </Link>
     </article>
   );

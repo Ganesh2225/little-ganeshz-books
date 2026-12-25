@@ -78,14 +78,7 @@ export function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08 + index * 0.08 }}
               >
-                {line === "screen-free" ? (
-                  <span className="relative inline-block">
-                    <span className="relative z-10">{line}</span>
-                    <span className="absolute inset-x-0 bottom-1 -z-0 h-3 rounded-full bg-gold/50 md:h-4" />
-                  </span>
-                ) : (
-                  line
-                )}
+                {line}
               </motion.span>
             ))}
           </h1>
@@ -134,7 +127,7 @@ export function Hero() {
         </div>
 
         <motion.div className="relative" style={{ x: bookX, y: bookY }}>
-          <div className="book-stage grid max-h-[640px] grid-cols-2 gap-4 overflow-y-auto pr-1">
+          <div className="book-stage grid grid-cols-2 gap-4 overflow-visible">
             {publishedBooks.map((book, index) => (
               <motion.div
                 key={book.slug}

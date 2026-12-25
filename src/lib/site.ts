@@ -13,8 +13,6 @@ export const siteConfig = {
 
 export const navLinks = [
   { href: "/#books", label: "Bookshelf", id: "books" },
-  { href: "/#coming-soon", label: "Coming Soon", id: "coming-soon" },
-  { href: "/#mission", label: "Mission & Vision", id: "mission" },
   { href: "/#categories", label: "Categories", id: "categories" },
   { href: "/#why-us", label: "Why Us", id: "why-us" },
   { href: "/#about", label: "About", id: "about" },

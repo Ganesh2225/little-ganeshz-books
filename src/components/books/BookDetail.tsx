@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { BookNavLink } from "@/components/books/BookNavLink";
 import { AmazonButton } from "@/components/ui/AmazonButton";
 import { SmoothImage } from "@/components/ui/SmoothImage";
 import { getRelatedPublishedBooks } from "@/data/catalog";
@@ -120,7 +121,7 @@ export function BookDetail({ book }: { book: Book }) {
           <h2 className="display-font text-3xl text-navy">More from the growing catalog</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {related.map((item) => (
-              <Link
+              <BookNavLink
                 key={item.slug}
                 href={`/books/${item.slug}`}
                 className="paper-card flex items-center gap-4 rounded-3xl p-4 hover:border-navy/30"
@@ -138,7 +139,7 @@ export function BookDetail({ book }: { book: Book }) {
                   <span className="block font-bold text-navy">{item.title}</span>
                   <span className="text-sm text-muted">Guide: {item.character}</span>
                 </span>
-              </Link>
+              </BookNavLink>
             ))}
           </div>
         </section>
