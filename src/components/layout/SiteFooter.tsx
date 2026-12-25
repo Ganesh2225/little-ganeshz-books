@@ -57,12 +57,8 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="section-shell flex flex-col gap-3 py-5 text-xs leading-5 text-white/65 md:flex-row md:items-center md:justify-between">
+        <div className="section-shell py-5 text-xs leading-5 text-white/65">
           <p>© 2026 Little Ganeshz Books. All rights reserved.</p>
-          <p>
-            Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.
-            Purchase links open Amazon US in a new tab.
-          </p>
         </div>
       </div>
     </footer>
