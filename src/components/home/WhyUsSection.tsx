@@ -13,7 +13,7 @@ const reasons = [
     detail: "Each book moves from lines and curves to letters, numbers, mazes, and coloring.",
   },
   {
-    title: "Toddler-friendly large format",
+    title: "Preschool-friendly large format",
     detail: "Every title is an 8.5\" × 11\" paperback with 108 pages and room for little hands.",
   },
   {

@@ -122,7 +122,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <Link
             href="/#books"
-            className="hidden rounded-full bg-coral-deep px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy md:inline-flex"
+            className="hidden rounded-full bg-coral-deep px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy md:inline-flex dark:text-[#0B1526] dark:hover:bg-coral-deep dark:hover:text-[#0B1526]"
           >
             Explore the Bookshelf
           </Link>
@@ -198,7 +198,7 @@ export function SiteHeader() {
                 ))}
                 <Link
                   href="/#books"
-                  className="mt-2 rounded-full bg-coral-deep px-4 py-3 text-center text-sm font-bold text-white focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="mt-2 rounded-full bg-coral-deep px-4 py-3 text-center text-sm font-bold text-white focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold dark:text-[#0B1526] dark:hover:bg-coral-deep dark:hover:text-[#0B1526]"
                   onClick={() => setOpen(false)}
                 >
                   Explore the Bookshelf

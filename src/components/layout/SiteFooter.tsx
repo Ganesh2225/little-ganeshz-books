@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { publishedBooks } from "@/data/catalog";
+import { FooterAmazonLinks } from "@/components/layout/FooterAmazonLinks";
 import { navLinks, siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
@@ -40,25 +40,7 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-gold">
-            Published titles on Amazon US
-          </h2>
-          <ul className="mt-4 max-h-64 space-y-2 overflow-y-auto pr-1 text-sm">
-            {publishedBooks.map((book) => (
-              <li key={book.slug}>
-                <a
-                  href={book.amazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 hover:text-white"
-                >
-                  {book.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <FooterAmazonLinks />
       </div>
 
       <div className="border-t border-white/10">

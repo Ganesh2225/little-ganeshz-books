@@ -102,7 +102,7 @@ export function Hero() {
           >
             <Link
               href="/#books"
-              className="rounded-full bg-coral-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy"
+              className="rounded-full bg-coral-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy dark:text-[#0B1526] dark:hover:bg-coral-deep dark:hover:text-[#0B1526]"
             >
               Explore the Bookshelf
             </Link>

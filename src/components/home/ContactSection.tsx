@@ -277,7 +277,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={sending}
-                className="rounded-full bg-coral-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy disabled:cursor-not-allowed disabled:opacity-70"
+                className="rounded-full bg-coral-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy disabled:cursor-not-allowed disabled:opacity-70 dark:text-[#0B1526] dark:hover:bg-coral-deep dark:hover:text-[#0B1526]"
               >
                 {sending ? "Sending inquiry..." : "Send inquiry"}
               </button>

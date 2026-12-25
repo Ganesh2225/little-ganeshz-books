@@ -38,8 +38,8 @@ export default function PrivacyPage() {
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal">Privacy</p>
       <h1 className="display-font mt-3 text-4xl text-navy md:text-5xl">Privacy Policy</h1>
       <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
-        This page explains what the Little Ganeshz Books website stores and why. It does not
-        invent a street address, phone number, or email address.
+        This policy explains what information the Little Ganeshz Books website collects, how it
+        is used, and how you can request removal of an enquiry.
       </p>
 
       <div className="mt-10 space-y-8 text-base leading-8 text-muted">
