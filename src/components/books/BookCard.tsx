@@ -44,7 +44,7 @@ export function BookCard({ book, onPeek }: BookCardProps) {
       transition={{ duration: 0.45 }}
     >
       <div
-        className="book-stage mx-auto w-full max-w-[240px]"
+        className="book-stage mx-auto w-full max-w-[220px]"
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
       >
@@ -58,7 +58,7 @@ export function BookCard({ book, onPeek }: BookCardProps) {
               alt={book.coverAlt}
               width={book.coverWidth}
               height={book.coverHeight}
-              sizes="(max-width: 768px) 70vw, 240px"
+              sizes="(max-width: 768px) 70vw, 220px"
               className="h-auto w-full"
             />
           </Link>
@@ -84,7 +84,7 @@ export function BookCard({ book, onPeek }: BookCardProps) {
       </p>
       <p className="mt-1 text-xs font-semibold tracking-wide text-muted">ISBN-13 {book.isbn13}</p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-auto flex flex-wrap gap-2 pt-5">
         <Link
           href={`/books/${book.slug}`}
           className="rounded-full border border-navy/15 bg-white px-4 py-2.5 text-sm font-bold text-navy hover:border-navy/40"

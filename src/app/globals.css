@@ -3,9 +3,9 @@
 :root {
   --navy: #1e3a5f;
   --navy-deep: #14283f;
-  --amber: #f59e0b;
-  --orange: #f97316;
-  --orange-deep: #c2410c;
+  --gold: #f59e0b;
+  --coral: #f97316;
+  --coral-deep: #c2410c;
   --teal: #0d9488;
   --cream: #fffbf0;
   --paper: #fffdf7;
@@ -13,21 +13,25 @@
   --muted: #4b6280;
   --line: rgba(30, 58, 95, 0.12);
   --shadow: 0 24px 60px rgba(30, 58, 95, 0.14);
+  --glass: rgba(255, 251, 240, 0.72);
 }
 
 @theme inline {
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
-  --color-amber: var(--amber);
-  --color-orange: var(--orange);
-  --color-orange-deep: var(--orange-deep);
+  --color-gold: var(--gold);
+  --color-amber: var(--gold);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-orange: var(--coral);
+  --color-orange-deep: var(--coral-deep);
   --color-teal: var(--teal);
   --color-cream: var(--cream);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --font-sans: var(--font-nunito);
-  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-fredoka);
 }
 
 html {
@@ -51,11 +55,12 @@ html {
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(245, 158, 11, 0.12), transparent 28%),
-    radial-gradient(circle at 90% 8%, rgba(13, 148, 136, 0.1), transparent 24%),
+    radial-gradient(circle at top left, rgba(245, 158, 11, 0.14), transparent 30%),
+    radial-gradient(circle at 92% 6%, rgba(13, 148, 136, 0.12), transparent 26%),
+    radial-gradient(circle at 70% 88%, rgba(249, 115, 22, 0.08), transparent 24%),
     var(--cream);
   color: var(--ink);
-  font-family: var(--font-nunito), "Nunito Sans", sans-serif;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
 }
 
 ::selection {
@@ -63,7 +68,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -71,7 +76,7 @@ body {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  z-index: 80;
+  z-index: 90;
   border-radius: 999px;
   background: var(--navy);
   color: white;
@@ -88,13 +93,20 @@ body {
   box-shadow: 0 10px 30px rgba(30, 58, 95, 0.06);
 }
 
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 40px rgba(30, 58, 95, 0.08);
+  backdrop-filter: blur(18px);
+}
+
 .section-shell {
-  width: min(1120px, calc(100% - 2rem));
+  width: min(1180px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
 .display-font {
-  font-family: var(--font-fraunces), Fraunces, Georgia, serif;
+  font-family: var(--font-fredoka), Fredoka, "Trebuchet MS", sans-serif;
 }
 
 .book-stage {
@@ -113,7 +125,12 @@ body {
 
 .grain {
   background-image:
-    linear-gradient(rgba(30, 58, 95, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(30, 58, 95, 0.015) 1px, transparent 1px);
+    linear-gradient(rgba(30, 58, 95, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 95, 0.018) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+.hero-orb {
+  will-change: transform;
+  transform: translateZ(0);
 }

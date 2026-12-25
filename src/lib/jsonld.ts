@@ -1,4 +1,5 @@
-import { books, type Book } from "@/data/books";
+import { publishedBooks } from "@/data/catalog";
+import type { Book } from "@/data/books";
 import { siteConfig } from "@/lib/site";
 
 export function organizationJsonLd() {
@@ -12,6 +13,22 @@ export function organizationJsonLd() {
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
+    },
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    inLanguage: "en-US",
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
     },
   };
 }
@@ -71,7 +88,7 @@ export function catalogJsonLd() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `${siteConfig.seriesName} by ${siteConfig.name}`,
-    itemListElement: books.map((book, index) => ({
+    itemListElement: publishedBooks.map((book, index) => ({
       "@type": "ListItem",
       position: index + 1,
       url: `${siteConfig.url}/books/${book.slug}`,

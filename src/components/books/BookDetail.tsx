@@ -1,17 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { AmazonButton } from "@/components/ui/AmazonButton";
-import { getRelatedBooks, type Book } from "@/data/books";
+import { getRelatedPublishedBooks } from "@/data/catalog";
+import type { Book } from "@/data/books";
 
 export function BookDetail({ book }: { book: Book }) {
-  const related = getRelatedBooks(book.slug);
+  const related = getRelatedPublishedBooks(book.slug);
 
   return (
     <article className="pb-20 pt-10">
       <div className="section-shell">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal">
-          Pencil Quest Series · Book {book.seriesNumber}
-        </p>
+        <div className="flex items-center gap-3">
+          <BrandLogo size={44} alt="" />
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal">
+            Pencil Quest Series · Book {book.seriesNumber}
+          </p>
+        </div>
         <div className="mt-6 grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="paper-card overflow-hidden rounded-[1.8rem] p-4">
             <Image
@@ -54,7 +59,7 @@ export function BookDetail({ book }: { book: Book }) {
                 href="/#books"
                 className="rounded-full border border-navy/15 bg-white px-5 py-3 text-sm font-bold text-navy"
               >
-                Back to all books
+                Back to the bookshelf
               </Link>
             </div>
           </div>
@@ -112,8 +117,8 @@ export function BookDetail({ book }: { book: Book }) {
         </section>
 
         <section className="mt-16">
-          <h2 className="display-font text-3xl text-navy">More from the series</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <h2 className="display-font text-3xl text-navy">More from the growing catalog</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {related.map((item) => (
               <Link
                 key={item.slug}

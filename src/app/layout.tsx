@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Fraunces, Nunito_Sans } from "next/font/google";
+import { Fredoka, Poppins } from "next/font/google";
 import { IntroLoader } from "@/components/layout/IntroLoader";
+import { Providers } from "@/components/layout/Providers";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { catalogJsonLd, organizationJsonLd } from "@/lib/jsonld";
+import { publishedBooks } from "@/data/catalog";
+import { catalogJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const nunito = Nunito_Sans({
-  variable: "--font-nunito",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
   subsets: ["latin"],
   display: "swap",
 });
@@ -34,12 +38,15 @@ export const metadata: Metadata = {
     "ages 3-5",
     "screen-free learning",
     "Pencil Quest",
-    "Truck Pencil Quest",
-    "Dino Pencil Quest",
-    "Ocean Pencil Quest",
-    "Space Pencil Quest",
+    "growing children's catalog",
+    ...publishedBooks.map((book) => book.title),
   ],
   authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
@@ -70,19 +77,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${nunito.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="en" className={`${poppins.variable} ${fredoka.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <JsonLd data={organizationJsonLd()} />
-        <JsonLd data={catalogJsonLd()} />
-        <IntroLoader />
-        <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <Providers>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <JsonLd data={organizationJsonLd()} />
+          <JsonLd data={websiteJsonLd()} />
+          <JsonLd data={catalogJsonLd()} />
+          <ScrollProgress />
+          <IntroLoader />
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </Providers>
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { books } from "@/data/books";
+import { publishedBooks } from "@/data/catalog";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...books.map((book) => ({
+    ...publishedBooks.map((book) => ({
       url: `${siteConfig.url}/books/${book.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

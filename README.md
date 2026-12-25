@@ -1,18 +1,17 @@
 # Little Ganeshz Books
 
-Premium publishing website for **Little Ganeshz Books**, an independent children's educational imprint. The site presents the Pencil Quest series: screen-free preschool pencil-practice workbooks for ages 3–5.
+Premium publishing website for **Little Ganeshz Books**, a growing independent children's educational imprint. The site presents the expanding Pencil Quest catalog: screen-free preschool pencil-practice workbooks for ages 3–5.
 
 ## Stack
 
 - Next.js App Router + TypeScript (`strict`)
 - Tailwind CSS
-- Framer Motion for page UI motion, 3D book tilt, drawers, and modals
-- GSAP + ScrollTrigger for scroll-triggered reveals and ambient hero motion
+- Framer Motion for page UI motion, 3D book tilt, drawers, loaders, and page transitions
 - Local optimized brand images in `public/images/`
 
 ## Published catalog
 
-Every title is a 108-page, 8.5" × 11" paperback for ages 3–5, $9.99 USD on Amazon US.
+The bookshelf is driven by the catalog layer in `src/data/catalog.ts`, which reads published titles from `src/data/books.ts`. Adding a new published book only requires a new catalog entry plus its images. Current published titles are 108-page, 8.5" × 11" paperbacks for ages 3–5, $9.99 USD on Amazon US.
 
 | Book | ASIN | ISBN-13 | Detail page |
 | --- | --- | --- | --- |
@@ -62,7 +61,7 @@ This project is a standard Next.js app and needs no secret environment variables
    - Peek-inside spread: `public/images/peek/unicorn.webp`
    - Optional interior pages: `public/images/pages/unicorn-1.webp` and so on
 2. Add a new object to the `books` array in `src/data/books.ts` with slug, ASIN, ISBN-13, exact subtitle, Amazon URL, character guide, and image paths.
-3. Add the theme to `BookTheme` and `bookThemes` if the showcase needs a new filter tab.
+3. If the new book needs a new theme key, add that theme to `BookTheme`. Filter chips, the bookshelf, sitemap, and `/books/[slug]` pages are generated from the catalog automatically.
 4. The detail route `/books/unicorn-pencil-quest` is generated automatically from `generateStaticParams`.
 5. Run `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
 

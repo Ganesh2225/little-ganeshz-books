@@ -1,19 +1,17 @@
-import Image from "next/image";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { LearningProgression } from "@/components/home/LearningProgression";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 export function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-24 py-16 md:py-24">
+    <section id="about" className="scroll-mt-28 py-16 md:py-24">
       <div className="section-shell grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <ScrollReveal>
           <div className="paper-card mx-auto max-w-sm rounded-[2rem] p-8 text-center">
-            <Image
-              src="/images/logo.webp"
+            <BrandLogo
+              size={176}
+              className="mx-auto"
               alt="Little Ganeshz Books logo with a blue elephant holding a pencil"
-              width={220}
-              height={220}
-              className="mx-auto h-44 w-44"
-              sizes="176px"
             />
             <p className="mt-4 text-sm font-bold uppercase tracking-[0.16em] text-teal">
               Independent imprint
@@ -39,11 +37,16 @@ export function AboutSection() {
               before kindergarten writing.
             </p>
             <p>
-              Tug, Pip, Ollie, and Astro keep the practice warm and specific — trucks, dinosaurs,
-              ocean waves, and outer space — so children want to turn the next page.
+              Published guides such as Tug, Pip, Ollie, and Astro keep the practice warm and
+              specific, so children want to turn the next page. The catalog is growing, and
+              more books are coming soon.
             </p>
           </div>
         </ScrollReveal>
+      </div>
+
+      <div className="mt-16">
+        <LearningProgression />
       </div>
     </section>
   );

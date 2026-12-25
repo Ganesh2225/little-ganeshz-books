@@ -1,34 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
-import { books } from "@/data/books";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { publishedBooks } from "@/data/catalog";
 import { navLinks, siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-navy/10 bg-navy text-white">
-      <div className="section-shell grid gap-10 py-12 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div className="section-shell grid gap-10 py-14 md:grid-cols-2 xl:grid-cols-[1.3fr_0.9fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
-            <Image
-              src="/images/logo.webp"
-              alt=""
-              width={56}
-              height={56}
-              className="h-14 w-14 rounded-full bg-cream"
-            />
+            <BrandLogo size={64} alt="Little Ganeshz Books emblem" />
             <div>
-              <p className="display-font text-xl">{siteConfig.name}</p>
+              <p className="display-font text-2xl">{siteConfig.name}</p>
               <p className="text-sm text-white/75">{siteConfig.tagline}</p>
             </div>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-6 text-white/75">
-            Independent preschool publishing for screen-free pencil practice at home,
-            in preschool, during homeschooling, and on the go.
+            A growing independent children&apos;s imprint for screen-free pencil practice at home,
+            in preschool, during homeschooling, and on the go. More books are coming soon.
           </p>
+          <p className="mt-4 text-sm font-semibold text-gold">{siteConfig.socialHandle}</p>
         </div>
 
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-amber">Explore</h2>
+          <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-gold">Explore</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -41,11 +36,11 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-amber">
-            Buy on Amazon US
+          <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-gold">
+            Published titles on Amazon US
           </h2>
-          <ul className="mt-4 space-y-2 text-sm">
-            {books.map((book) => (
+          <ul className="mt-4 max-h-64 space-y-2 overflow-y-auto pr-1 text-sm">
+            {publishedBooks.map((book) => (
               <li key={book.slug}>
                 <a
                   href={book.amazonUrl}

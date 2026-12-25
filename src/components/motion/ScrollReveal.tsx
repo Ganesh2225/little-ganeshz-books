@@ -1,11 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from "framer-motion";
 
 type ScrollRevealProps = {
   children: React.ReactNode;
@@ -14,41 +9,15 @@ type ScrollRevealProps = {
 };
 
 export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || reducedMotion) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        node,
-        { autoAlpha: 0, y: 36 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.8,
-          delay,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: node,
-            start: "top 86%",
-            toggleActions: "play none none none",
-          },
-        },
-      );
-    }, node);
-
-    return () => ctx.revert();
-  }, [delay, reducedMotion]);
-
   return (
-    <div ref={ref} className={className}>
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }

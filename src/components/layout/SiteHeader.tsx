@@ -1,15 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { navLinks } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -25,57 +28,88 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (pathname !== "/") {
+      return;
+    }
+
+    const sections = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter((node): node is HTMLElement => Boolean(node));
+
+    if (sections.length === 0) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveId(visible.target.id);
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0.15, 0.35, 0.6] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const currentSection = pathname === "/" ? activeId : "";
+
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition",
-        scrolled
-          ? "border-navy/10 bg-cream/90 shadow-sm backdrop-blur-md"
-          : "border-transparent bg-cream/70 backdrop-blur-sm",
-      )}
-    >
-      <div className="section-shell flex items-center justify-between gap-4 py-3">
+    <header className="sticky top-0 z-50 px-3 pt-3">
+      <div
+        className={cn(
+          "section-shell glass-panel flex items-center justify-between gap-4 rounded-full px-3 py-2 transition md:px-4",
+          scrolled && "shadow-[0_16px_40px_rgba(30,58,95,0.12)]",
+        )}
+      >
         <Link href="/" className="flex items-center gap-3" aria-label="Little Ganeshz Books home">
-          <Image
-            src="/images/logo.webp"
-            alt="Little Ganeshz Books logo"
-            width={52}
-            height={52}
-            className="h-12 w-12 rounded-full"
-            preload
-          />
+          <BrandLogo size={48} preload />
           <span className="hidden sm:block">
-            <span className="display-font block text-lg leading-none text-navy">
-              Little Ganeshz
-            </span>
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-teal">
-              Books
-            </span>
+            <span className="display-font block text-lg leading-none text-navy">Little Ganeshz</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-teal">Books</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-semibold text-navy/80 transition hover:text-navy"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
+          {navLinks.map((link) => {
+            const active = currentSection === link.id;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "relative rounded-full px-2.5 py-2 text-[13px] font-semibold transition",
+                  active ? "text-navy" : "text-navy/70 hover:text-navy",
+                )}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-full bg-white shadow-sm"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                ) : null}
+                <span className="relative z-10">{link.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Link
             href="/#books"
-            className="hidden rounded-full bg-orange-deep px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy sm:inline-flex"
+            className="hidden rounded-full bg-coral-deep px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy md:inline-flex"
           >
-            Explore Books
+            Explore the Bookshelf
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-drawer"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -95,31 +129,45 @@ export function SiteHeader() {
         {open ? (
           <motion.div
             id="mobile-drawer"
-            className="border-t border-navy/10 bg-cream lg:hidden"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 bg-navy/40 xl:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
           >
-            <nav className="section-shell flex flex-col gap-2 py-4" aria-label="Mobile">
-              {navLinks.map((link) => (
+            <motion.nav
+              className="absolute right-3 top-20 w-[min(22rem,calc(100%-1.5rem))] rounded-[1.8rem] bg-cream p-4 shadow-2xl"
+              aria-label="Mobile"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="mb-3 flex items-center gap-3 px-2">
+                <BrandLogo size={40} alt="" />
+                <p className="display-font text-lg text-navy">Little Ganeshz Books</p>
+              </div>
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-2xl px-3 py-3 text-base font-semibold text-navy hover:bg-white"
+                    onClick={() => setOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-2xl px-3 py-3 text-base font-semibold text-navy hover:bg-white"
+                  href="/#books"
+                  className="mt-2 rounded-full bg-coral-deep px-4 py-3 text-center text-sm font-bold text-white"
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
+                  Explore the Bookshelf
                 </Link>
-              ))}
-              <Link
-                href="/#books"
-                className="mt-2 rounded-full bg-orange-deep px-4 py-3 text-center text-sm font-bold text-white"
-                onClick={() => setOpen(false)}
-              >
-                Explore Books
-              </Link>
-            </nav>
+              </div>
+            </motion.nav>
           </motion.div>
         ) : null}
       </AnimatePresence>

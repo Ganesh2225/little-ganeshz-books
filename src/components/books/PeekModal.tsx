@@ -44,7 +44,7 @@ export function PeekModal({ book, onClose }: PeekModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="peek-title"
-            className="max-h-[90vh] w-full max-w-4xl overflow-auto rounded-3xl bg-cream p-5 shadow-2xl"
+            className="max-h-[90vh] w-full max-w-4xl overflow-auto rounded-[1.8rem] bg-cream p-5 shadow-2xl"
             initial={{ y: 24, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 16, opacity: 0, scale: 0.98 }}

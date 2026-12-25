@@ -2,35 +2,36 @@
 
 import { FormEvent, useState } from "react";
 
-const topics = [
-  "Parent question",
-  "Preschool or classroom",
-  "Homeschool planning",
-  "Wholesale or bulk order",
-  "Other",
+const inquiryTypes = [
+  "General Question",
+  "Preschool / Bulk Orders",
+  "Bookstore / Wholesale",
+  "Media & Collaborations",
 ] as const;
+
+type InquiryType = (typeof inquiryTypes)[number];
 
 type FormState = {
   name: string;
   email: string;
-  topic: string;
+  inquiryType: InquiryType;
   message: string;
 };
 
 const emptyForm: FormState = {
   name: "",
   email: "",
-  topic: topics[0],
+  inquiryType: inquiryTypes[0],
   message: "",
 };
 
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(emptyForm);
-  const [errors, setErrors] = useState<Partial<FormState>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitted, setSubmitted] = useState(false);
 
   function validate(values: FormState) {
-    const nextErrors: Partial<FormState> = {};
+    const nextErrors: Partial<Record<keyof FormState, string>> = {};
     if (values.name.trim().length < 2) {
       nextErrors.name = "Please enter your name.";
     }
@@ -53,22 +54,30 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 bg-white/70 py-16 md:py-24">
+    <section id="contact" className="scroll-mt-28 bg-white/70 py-16 md:py-24">
       <div className="section-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal">Contact</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal">
+            Contact & business inquiries
+          </p>
           <h2 className="display-font mt-3 text-3xl text-navy md:text-5xl">
             Questions from parents, teachers, and booksellers.
           </h2>
           <p className="mt-4 text-lg leading-8 text-muted">
-            Use this form for parent questions, educator planning, or wholesale inquiries.
-            This page checks your note on the device and shows a confirmation here. It does
-            not send email from a server.
+            Use this form for general questions, preschool or bulk orders, bookstore wholesale,
+            or media collaborations. This page checks your note on the device and shows a
+            confirmation here. It does not send email from a server.
           </p>
           <ul className="mt-6 space-y-3 text-sm text-navy">
-            <li className="paper-card rounded-2xl px-4 py-3">Parents: which book fits a 3-, 4-, or 5-year-old?</li>
-            <li className="paper-card rounded-2xl px-4 py-3">Educators: classroom sets and learning progression.</li>
-            <li className="paper-card rounded-2xl px-4 py-3">Wholesale: bulk copies for schools, shops, or events.</li>
+            <li className="paper-card rounded-2xl px-4 py-3">
+              Parents: which book fits a 3-, 4-, or 5-year-old?
+            </li>
+            <li className="paper-card rounded-2xl px-4 py-3">
+              Educators: classroom sets and learning progression.
+            </li>
+            <li className="paper-card rounded-2xl px-4 py-3">
+              Wholesale: bulk copies for schools, shops, or events.
+            </li>
           </ul>
         </div>
 
@@ -77,7 +86,7 @@ export function ContactSection() {
             <div role="status" className="rounded-3xl bg-cream p-6">
               <h3 className="display-font text-2xl text-navy">Thank you, {form.name}.</h3>
               <p className="mt-3 leading-7 text-muted">
-                Your {form.topic.toLowerCase()} note is ready. This website does not send
+                Your {form.inquiryType.toLowerCase()} note is ready. This website does not send
                 messages automatically, so please keep a copy of your inquiry if you need to
                 follow up later.
               </p>
@@ -109,7 +118,7 @@ export function ContactSection() {
                   aria-describedby={errors.name ? "name-error" : undefined}
                 />
                 {errors.name ? (
-                  <p id="name-error" className="mt-1 text-sm text-orange-deep">
+                  <p id="name-error" className="mt-1 text-sm text-coral-deep">
                     {errors.name}
                   </p>
                 ) : null}
@@ -131,30 +140,35 @@ export function ContactSection() {
                   aria-describedby={errors.email ? "email-error" : undefined}
                 />
                 {errors.email ? (
-                  <p id="email-error" className="mt-1 text-sm text-orange-deep">
+                  <p id="email-error" className="mt-1 text-sm text-coral-deep">
                     {errors.email}
                   </p>
                 ) : null}
               </div>
 
-              <div>
-                <label htmlFor="topic" className="text-sm font-bold text-navy">
-                  Topic
-                </label>
-                <select
-                  id="topic"
-                  name="topic"
-                  value={form.topic}
-                  onChange={(event) => setForm((current) => ({ ...current, topic: event.target.value }))}
-                  className="mt-2 w-full rounded-2xl border border-navy/15 bg-cream px-4 py-3"
-                >
-                  {topics.map((topic) => (
-                    <option key={topic} value={topic}>
-                      {topic}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <fieldset>
+                <legend className="text-sm font-bold text-navy">Inquiry type</legend>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {inquiryTypes.map((type) => {
+                    const selected = form.inquiryType === type;
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setForm((current) => ({ ...current, inquiryType: type }))}
+                        className={`rounded-full px-3 py-2 text-xs font-bold transition ${
+                          selected
+                            ? "bg-navy text-white"
+                            : "border border-navy/15 bg-cream text-navy"
+                        }`}
+                      >
+                        {type}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
               <div>
                 <label htmlFor="message" className="text-sm font-bold text-navy">
@@ -173,7 +187,7 @@ export function ContactSection() {
                   aria-describedby={errors.message ? "message-error" : undefined}
                 />
                 {errors.message ? (
-                  <p id="message-error" className="mt-1 text-sm text-orange-deep">
+                  <p id="message-error" className="mt-1 text-sm text-coral-deep">
                     {errors.message}
                   </p>
                 ) : null}
@@ -181,9 +195,9 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="rounded-full bg-orange-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy"
+                className="rounded-full bg-coral-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy"
               >
-                Send inquiry
+                Confirm inquiry
               </button>
             </form>
           )}
