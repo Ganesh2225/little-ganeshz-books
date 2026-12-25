@@ -8,7 +8,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo.png`,
+    logo: `${siteConfig.url}/images/logo.webp`,
     description: siteConfig.description,
     brand: {
       "@type": "Brand",

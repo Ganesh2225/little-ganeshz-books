@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { MouseEvent } from "react";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { publishedBooks } from "@/data/catalog";
 
 const badges = ["Growing catalog", "Screen-Free Learning", "Preschool workbooks"];
@@ -151,12 +151,12 @@ export function Hero() {
                   className="block overflow-hidden rounded-[1.4rem] border border-white/70 bg-white shadow-xl"
                   aria-label={`View ${book.title}`}
                 >
-                  <Image
+                  <SmoothImage
                     src={book.cover}
                     alt={book.coverAlt}
                     width={book.coverWidth}
                     height={book.coverHeight}
-                    preload={index === 0}
+                    priority
                     sizes="(max-width: 768px) 46vw, 220px"
                     className="h-auto w-full"
                   />

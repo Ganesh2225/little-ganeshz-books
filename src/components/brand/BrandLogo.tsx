@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { cn } from "@/lib/cn";
 
 type BrandLogoProps = {
@@ -22,13 +22,14 @@ export function BrandLogo({
       )}
       style={{ width: size, height: size }}
     >
-      <Image
+      <SmoothImage
         src="/images/logo.webp"
         alt={alt}
         width={size}
         height={size}
-        preload={preload}
+        priority={preload}
         sizes={`${size}px`}
+        wrapperClassName="h-full w-full"
         className="h-full w-full object-cover"
       />
     </span>

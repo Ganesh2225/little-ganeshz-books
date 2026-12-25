@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { AmazonButton } from "@/components/ui/AmazonButton";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { getRelatedPublishedBooks } from "@/data/catalog";
 import type { Book } from "@/data/books";
 
@@ -19,12 +19,12 @@ export function BookDetail({ book }: { book: Book }) {
         </div>
         <div className="mt-6 grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="paper-card overflow-hidden rounded-[1.8rem] p-4">
-            <Image
+            <SmoothImage
               src={book.cover}
               alt={book.coverAlt}
               width={book.coverWidth}
               height={book.coverHeight}
-              preload
+              priority
               sizes="(max-width: 1024px) 90vw, 420px"
               className="h-auto w-full rounded-[1.3rem]"
             />
@@ -71,7 +71,7 @@ export function BookDetail({ book }: { book: Book }) {
             Real interior pages from {book.title}, including tracing, letters, mazes, and coloring.
           </p>
           <div className="paper-card mt-6 overflow-hidden rounded-[1.8rem] p-3">
-            <Image
+            <SmoothImage
               src={book.peek}
               alt={book.peekAlt}
               width={970}
@@ -83,12 +83,12 @@ export function BookDetail({ book }: { book: Book }) {
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {book.pagesPreview.map((page) => (
               <figure key={page.src} className="paper-card overflow-hidden rounded-3xl p-3">
-                <Image
+                <SmoothImage
                   src={page.src}
                   alt={page.alt}
                   width={206}
                   height={316}
-                  sizes="(max-width: 768px) 90vw, 240px"
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 240px"
                   className="h-auto w-full rounded-2xl"
                 />
                 <figcaption className="mt-3 text-sm font-semibold text-navy">{page.caption}</figcaption>
@@ -125,11 +125,12 @@ export function BookDetail({ book }: { book: Book }) {
                 href={`/books/${item.slug}`}
                 className="paper-card flex items-center gap-4 rounded-3xl p-4 hover:border-navy/30"
               >
-                <Image
+                <SmoothImage
                   src={item.cover}
                   alt=""
                   width={72}
                   height={93}
+                  wrapperClassName="h-20 w-auto"
                   className="h-20 w-auto rounded-lg"
                   sizes="72px"
                 />

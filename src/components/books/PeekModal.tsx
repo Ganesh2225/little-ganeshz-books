@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import type { Book } from "@/data/books";
 
 type PeekModalProps = {
@@ -67,13 +67,13 @@ export function PeekModal({ book, onClose }: PeekModalProps) {
                 Close
               </button>
             </div>
-            <Image
+            <SmoothImage
               src={book.peek}
               alt={book.peekAlt}
               width={970}
               height={600}
               className="h-auto w-full rounded-2xl"
-              sizes="(max-width: 900px) 100vw, 860px"
+              sizes="(max-width: 900px) 92vw, 860px"
             />
           </motion.div>
         </motion.div>

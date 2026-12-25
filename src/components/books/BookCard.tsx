@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { MouseEvent } from "react";
 import type { Book } from "@/data/books";
 import { AmazonButton } from "@/components/ui/AmazonButton";
+import { SmoothImage } from "@/components/ui/SmoothImage";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type BookCardProps = {
@@ -53,12 +53,12 @@ export function BookCard({ book, onPeek }: BookCardProps) {
           style={reducedMotion ? undefined : { rotateX, rotateY }}
         >
           <Link href={`/books/${book.slug}`} aria-label={`Open ${book.title} details`}>
-            <Image
+            <SmoothImage
               src={book.cover}
               alt={book.coverAlt}
               width={book.coverWidth}
               height={book.coverHeight}
-              sizes="(max-width: 768px) 70vw, 220px"
+              sizes="(max-width: 640px) 70vw, (max-width: 1280px) 40vw, 220px"
               className="h-auto w-full"
             />
           </Link>

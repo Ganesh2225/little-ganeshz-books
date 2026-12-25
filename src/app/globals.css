@@ -134,3 +134,24 @@ body {
   will-change: transform;
   transform: translateZ(0);
 }
+
+.image-shimmer {
+  background: linear-gradient(90deg, #fffbf0 0%, #fff4d6 42%, #fde7c2 50%, #fff4d6 58%, #fffbf0 100%);
+  background-size: 200% 100%;
+  animation: image-shimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes image-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-shimmer {
+    animation: none;
+  }
+}
