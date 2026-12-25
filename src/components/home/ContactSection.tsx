@@ -16,6 +16,7 @@ type FormState = {
   email: string;
   inquiryType: InquiryType;
   message: string;
+  company: string;
 };
 
 const emptyForm: FormState = {
@@ -23,33 +24,84 @@ const emptyForm: FormState = {
   email: "",
   inquiryType: inquiryTypes[0],
   message: "",
+  company: "",
 };
 
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [confirmed, setConfirmed] = useState({ name: "", email: "", inquiryType: "" });
 
   function validate(values: FormState) {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
-    if (values.name.trim().length < 2) {
+    const name = values.name.trim();
+    const email = values.email.trim();
+    const message = values.message.trim();
+
+    if (name.length < 2 || name.length > 120) {
       nextErrors.name = "Please enter your name.";
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
       nextErrors.email = "Please enter a valid email address.";
     }
-    if (values.message.trim().length < 12) {
+    if (message.length < 12 || message.length > 3000) {
       nextErrors.message = "Please share a little more detail so we can help.";
     }
     return nextErrors;
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate(form);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    setSubmitError("");
+
+    if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
+
+    setSending(true);
+
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          inquiryType: form.inquiryType,
+          message: form.message.trim(),
+          company: form.company,
+        }),
+      });
+
+      const result = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string; fieldErrors?: Partial<Record<keyof FormState, string>> }
+        | null;
+
+      if (!response.ok || !result?.ok) {
+        if (result?.fieldErrors) {
+          setErrors(result.fieldErrors);
+        }
+        setSubmitError(
+          result?.error ?? "We couldn't save your inquiry right now. Please try again in a moment.",
+        );
+        return;
+      }
+
+      setConfirmed({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        inquiryType: form.inquiryType,
+      });
       setSubmitted(true);
+    } catch {
+      setSubmitError("We couldn't save your inquiry right now. Please try again in a moment.");
+    } finally {
+      setSending(false);
     }
   }
 
@@ -64,9 +116,9 @@ export function ContactSection() {
             Questions from parents, teachers, and booksellers.
           </h2>
           <p className="mt-4 text-lg leading-8 text-muted">
-            Use this form for general questions, preschool or bulk orders, bookstore wholesale,
-            or media collaborations. This page checks your note on the device and shows a
-            confirmation here. It does not send email from a server.
+            Parents, educators, and booksellers can send a note directly from this form.
+            Share a general question, a preschool or bulk order, a wholesale request, or a
+            media collaboration, and we will review it with care.
           </p>
           <ul className="mt-6 space-y-3 text-sm text-navy">
             <li className="paper-card rounded-2xl px-4 py-3">
@@ -84,11 +136,10 @@ export function ContactSection() {
         <div className="paper-card rounded-[1.8rem] p-6 md:p-8">
           {submitted ? (
             <div role="status" className="rounded-3xl bg-cream p-6">
-              <h3 className="display-font text-2xl text-navy">Thank you, {form.name}.</h3>
+              <h3 className="display-font text-2xl text-navy">Thank you, {confirmed.name}!</h3>
               <p className="mt-3 leading-7 text-muted">
-                Your {form.inquiryType.toLowerCase()} note is ready. This website does not send
-                messages automatically, so please keep a copy of your inquiry if you need to
-                follow up later.
+                Your {confirmed.inquiryType} inquiry has been received. We&apos;ll review it and
+                follow up at {confirmed.email}.
               </p>
               <button
                 type="button"
@@ -96,13 +147,29 @@ export function ContactSection() {
                 onClick={() => {
                   setSubmitted(false);
                   setForm(emptyForm);
+                  setErrors({});
+                  setSubmitError("");
                 }}
               >
-                Write another note
+                Send another inquiry
               </button>
             </div>
           ) : (
             <form className="space-y-4" onSubmit={onSubmit} noValidate>
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="company">Company</label>
+                <input
+                  id="company"
+                  name="company"
+                  value={form.company}
+                  onChange={(event) =>
+                    setForm((current) => ({ ...current, company: event.target.value }))
+                  }
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <div>
                 <label htmlFor="name" className="text-sm font-bold text-navy">
                   Name
@@ -193,11 +260,18 @@ export function ContactSection() {
                 ) : null}
               </div>
 
+              {submitError ? (
+                <p role="alert" className="rounded-2xl bg-cream px-4 py-3 text-sm text-coral-deep">
+                  {submitError}
+                </p>
+              ) : null}
+
               <button
                 type="submit"
-                className="rounded-full bg-coral-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy"
+                disabled={sending}
+                className="rounded-full bg-coral-deep px-6 py-3 text-sm font-bold text-white hover:bg-navy disabled:cursor-not-allowed disabled:opacity-70"
               >
-                Confirm inquiry
+                {sending ? "Sending inquiry..." : "Send inquiry"}
               </button>
             </form>
           )}

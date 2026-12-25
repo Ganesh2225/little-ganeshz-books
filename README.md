@@ -73,4 +73,4 @@ This project is a standard Next.js app and needs no secret environment variables
 
 ## Contact form
 
-The contact form validates on the client and shows a confirmation state. It does not send email or call a backend.
+The contact form validates on the client and server, then saves the inquiry through `/api/inquiries`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the deployment environment. The form does not send email itself.
