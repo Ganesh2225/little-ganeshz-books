@@ -312,6 +312,17 @@ body {
   background-color: #1b3154;
 }
 
+.guide-badge {
+  background: var(--guide-soft);
+  color: #1e3a5f;
+}
+
+.dark .guide-badge {
+  background: rgb(30 41 59 / 0.92);
+  border-color: rgb(51 65 85 / 0.8);
+  color: #f1f5f9;
+}
+
 .dark input,
 .dark textarea,
 .dark select {

@@ -70,8 +70,8 @@ export function BookCard({ book, onPeek }: BookCardProps) {
           Book {book.seriesNumber}
         </p>
         <span
-          className="rounded-full px-3 py-1 text-xs font-bold text-navy"
-          style={{ background: book.accentSoft }}
+          className="guide-badge rounded-full border border-transparent px-3 py-1 text-xs font-bold text-navy"
+          style={{ ["--guide-soft" as string]: book.accentSoft }}
         >
           Guide: {book.character}
         </span>
